@@ -129,7 +129,7 @@ function toJsonc(config: string | Record<string, any>): string {
 }
 
 /** 生成不与现有分组冲突的 id，与手动添加规则时的格式保持一致 */
-function createGroupId(items: any[]): string {
+export function createGroupId(items: any[]): string {
   const used = new Set(items.map((item) => item.id));
   const base = String(Date.now());
   let id = base;

@@ -109,13 +109,92 @@ test('first filtered result keeps its menu and hover does not shift text', async
   expect(await label.boundingBox()).toEqual(beforeLabel);
 });
 
+test('copy menu follows Rename and duplicates config and active state', async ({ page }) => {
+  const sourceConfig = {
+    proxy: [['https://example.com/(.*)', 'http://localhost:3000/$1']],
+  };
+  await page.evaluate(async (config) => {
+    await (window as any).xswitch.set('2', config);
+  }, sourceConfig);
+
+  const row = page.locator('.xswitch-tabs li[id="2"]');
+  await row.hover();
+  await row.locator('.more-icon').click();
+  await expect(page.locator('.xs-dropdown-menu .xs-menu-item')).toHaveText([
+    'Rename', 'Copy', 'Delete', 'Pin to top',
+  ]);
+  await page.locator('.xs-menu-item').filter({ hasText: /^Copy$/ }).click();
+
+  await expect(page.locator('.xswitch-tabs .label')).toHaveText([
+    '\u00a0Current', '\u00a0Alpha API', '\u00a0Beta', '\u00a0Beta[copy]', '\u00a0Alpha CDN',
+  ]);
+  const state = await readState(page);
+  const copied = state.tab_list[3];
+  expect(copied).toMatchObject({ name: 'Beta[copy]', active: false });
+  expect(copied.id).not.toBe('2');
+  expect(state.tab_list.map((item: any) => item.id)).toEqual(['0', '1', '2', copied.id, '3']);
+  expect(state.config_for_shown[copied.id]).toBe(state.config_for_shown['2']);
+  expect(state.config[copied.id]).toEqual(sourceConfig);
+  expect(state.active_keys).toEqual(['0', '1']);
+  expect(state.config_editing_key).toBe('0');
+});
+
+test('copy keeps ids unique when the timestamp does not change', async ({ page }) => {
+  await page.evaluate(() => {
+    Date.now = () => 1700000000000;
+  });
+  const row = page.locator('.xswitch-tabs li[id="2"]');
+  const copy = async () => {
+    await row.hover();
+    await row.locator('.more-icon').click();
+    await page.locator('.xs-menu-item').filter({ hasText: /^Copy$/ }).click();
+  };
+
+  await copy();
+  await expect(page.locator('.xswitch-tabs li')).toHaveCount(5);
+  await copy();
+  await expect(page.locator('.xswitch-tabs li')).toHaveCount(6);
+
+  const state = await readState(page);
+  expect(state.tab_list.map((item: any) => item.id)).toEqual([
+    '0', '1', '2', '1700000000000_1', '1700000000000', '3',
+  ]);
+  expect(state.config_for_shown['1700000000000']).toBe(state.config_for_shown['2']);
+  expect(state.config_for_shown['1700000000000_1']).toBe(state.config_for_shown['2']);
+});
+
+test('copy truncates long names before appending the copy suffix', async ({ page }) => {
+  const longName = 'x'.repeat(60);
+  const row = page.locator('.xswitch-tabs li[id="1"]');
+  await row.hover();
+  await row.locator('.more-icon').click();
+  await page.locator('.xs-menu-item').filter({ hasText: /^Rename$/ }).click();
+  const renameInput = page.locator('.xswitch-tabs .rename-input');
+  await renameInput.fill(longName);
+  await renameInput.press('Enter');
+  await expect(row.locator('.label')).toHaveText(`\u00a0${longName}`);
+
+  await row.hover();
+  await row.locator('.more-icon').click();
+  await page.locator('.xs-menu-item').filter({ hasText: /^Copy$/ }).click();
+
+  const copiedName = `${'x'.repeat(44)}[copy]`;
+  await expect(page.locator('.xswitch-tabs .label')).toHaveText([
+    '\u00a0Current', `\u00a0${longName}`, `\u00a0${copiedName}`, '\u00a0Beta', '\u00a0Alpha CDN',
+  ]);
+  const state = await readState(page);
+  expect(state.tab_list[1].name).toBe(longName);
+  expect(state.tab_list[2].name).toBe(copiedName);
+  expect(state.tab_list[2].name).toHaveLength(50);
+});
+
 test('pin menu follows Delete, persists display order and preserves active rules', async ({ page }) => {
   const before = await readState(page);
   const pin = async (id: string, label: string) => {
     const row = page.locator(`.xswitch-tabs li[id="${id}"]`);
     await row.hover();
     await row.locator('.more-icon').click();
-    await expect(page.locator('.xs-dropdown-menu .xs-menu-item')).toHaveText(['Rename', 'Delete', label]);
+    await expect(page.locator('.xs-dropdown-menu .xs-menu-item')).toHaveText(['Rename', 'Copy', 'Delete', label]);
     await page.locator('.xs-menu-item').filter({ hasText: new RegExp(`^${label}$`) }).click();
   };
   await pin('2', 'Pin to top');

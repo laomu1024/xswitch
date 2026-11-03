@@ -18,6 +18,7 @@ import {
   DEFAULT_DUP_DATA,
   PLATFORM_MAC,
   KEY_CODE_S,
+  RULE_NAME_MAX_LENGTH,
 } from '../../constants';
 import { Enabled } from '../../enums';
 import {
@@ -42,7 +43,7 @@ import {
 import type { ExportConfigData } from '../../chrome-storage';
 import { getEditorConfig } from '../../editor-config';
 import { getDisplayItems } from '../../config-display';
-import { installXSwitchApi } from '../../xswitch-api';
+import { createGroupId, installXSwitchApi } from '../../xswitch-api';
 import PushpinFilled from '@ant-design/icons-svg/es/asn/PushpinFilled';
 
 import './xswitch.css';
@@ -229,7 +230,7 @@ function reorderItem(srcId: string, destId: string, position: 'top' | 'bottom') 
   renderTabs();
 }
 
-// ---- 右键菜单（重命名/删除）----
+// ---- 右键菜单（重命名/复制/删除）----
 function showItemMenu(item: ConfigItem, anchor: Element) {
   removeExistingMenu();
   const menu = createEl('div', { className: 'xs-dropdown-menu' });
@@ -244,6 +245,13 @@ function showItemMenu(item: ConfigItem, anchor: Element) {
     startRename(item);
   });
 
+  const copyBtn = createEl('div', { className: 'xs-menu-item' }, 'Copy');
+  copyBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    removeExistingMenu();
+    await copyRule(item);
+  });
+
   const deleteBtn = createEl('div', { className: 'xs-menu-item xs-menu-danger' }, 'Delete');
   deleteBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -252,6 +260,7 @@ function showItemMenu(item: ConfigItem, anchor: Element) {
   });
 
   menu.appendChild(renameBtn);
+  menu.appendChild(copyBtn);
   menu.appendChild(deleteBtn);
   const pinBtn = createEl('div', { className: 'xs-menu-item' }, item.pinnedAt ? 'Unpin' : 'Pin to top');
   pinBtn.addEventListener('click', async (e) => {
@@ -267,6 +276,28 @@ function showItemMenu(item: ConfigItem, anchor: Element) {
   setTimeout(() => {
     document.addEventListener('click', removeExistingMenu, { once: true });
   }, 0);
+}
+
+async function copyRule(item: ConfigItem) {
+  const sourceIndex = items.findIndex((i) => i.id === item.id);
+  if (sourceIndex < 0) return;
+  const config = item.id === editingKey && editor
+    ? editor.getValue()
+    : await getConfig(item.id);
+  const id = createGroupId(items);
+  const copySuffix = '[copy]';
+  const copied = {
+    id,
+    name: `${item.name.slice(0, RULE_NAME_MAX_LENGTH - copySuffix.length)}${copySuffix}`,
+    active: item.active,
+  };
+  const next = [...items];
+  next.splice(sourceIndex + 1, 0, copied);
+  items = next;
+  await saveConfig(config, id);
+  await setConfigItems(next);
+  configErrors = await getConfigErrors();
+  renderTabs();
 }
 
 function removeExistingMenu() {

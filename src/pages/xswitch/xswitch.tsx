@@ -31,6 +31,7 @@ import {
   POPUP_HTML_PATH,
   HELP_URL,
   DEFAULT_DUP_DATA,
+  RULE_NAME_MAX_LENGTH,
 } from '../../constants';
 import { Enabled } from '../../enums';
 import {
@@ -55,6 +56,7 @@ import {
 import type { ExportConfigData } from '../../chrome-storage';
 import { getEditorConfig } from '../../editor-config';
 import { getDisplayItems } from '../../config-display';
+import { createGroupId } from '../../xswitch-api';
 
 interface ConfigItem {
   id: string;
@@ -503,6 +505,27 @@ export default function XSwitch() {
     cancelRename();
   };
 
+  const copyRule = async (item: ConfigItem) => {
+    const sourceIndex = items.findIndex((i) => i.id === item.id);
+    if (sourceIndex < 0) return;
+    const config = item.id === editingKeyRef.current && editor
+      ? editor.getValue()
+      : await getConfig(item.id);
+    const id = createGroupId(items);
+    const copySuffix = '[copy]';
+    const copied = {
+      id,
+      name: `${item.name.slice(0, RULE_NAME_MAX_LENGTH - copySuffix.length)}${copySuffix}`,
+      active: item.active,
+    };
+    const next = [...items];
+    next.splice(sourceIndex + 1, 0, copied);
+    setItems(next);
+    await saveConfig(config, id);
+    await setConfigItems(next);
+    setConfigErrors(await getConfigErrors());
+  };
+
   const confirmDelete = (item: ConfigItem) => {
     Modal.confirm({
       title: 'Are you sure to delete?',
@@ -521,6 +544,14 @@ export default function XSwitch() {
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
         startRename(item);
+      },
+    },
+    {
+      key: 'copy',
+      label: 'Copy',
+      onClick: async ({ domEvent }) => {
+        domEvent.stopPropagation();
+        await copyRule(item);
       },
     },
     {

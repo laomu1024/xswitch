@@ -45,6 +45,7 @@ export const PROXY_STORAGE_KEY = 'proxy';
 export const HEADER_STORAGE_KEY = 'headers';
 export const MILLISECONDS_PER_WEEK = 1000 * 60 * 60 * 24 * 7;
 export const RULE = 'rule';
+export const RULE_NAME_MAX_LENGTH = 50;
 export const LANGUAGE_JSON = 'json';
 export const CHANGE = 'change';
 export const DOM_CONTENT_LOADED = 'DOMContentLoaded';
