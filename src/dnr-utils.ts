@@ -17,7 +17,10 @@ export const DNR_RESOURCE_TYPES = [
   'other',
 ];
 
-export type RequestHeaderMap = Record<string, string | number | boolean>;
+export type RequestHeaderMap = Record<
+  string,
+  string | number | boolean | object
+>;
 
 /**
  * 生成 DNR 请求头规则：只修改请求头，不改变请求地址。
@@ -44,11 +47,14 @@ export function generateHeaderRules(
     }
     const requestHeaders = Object.keys(headers)
       .filter((name) => headers[name] !== null && headers[name] !== undefined)
-      .map((name) => ({
-        header: name,
-        operation: 'set',
-        value: String(headers[name]),
-      }));
+      .map((name) => {
+        const value = headers[name];
+        return {
+          header: name,
+          operation: 'set',
+          value: typeof value === 'object' ? JSON.stringify(value) : String(value),
+        };
+      });
     if (!requestHeaders.length) {
       continue;
     }

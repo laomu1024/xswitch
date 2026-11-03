@@ -11,11 +11,12 @@ import {
   ACCESS_CONTROL_REQUEST_HEADERS,
 } from './constants';
 import { Enabled, UrlType } from './enums';
+import { RequestHeaderMap } from './dnr-utils';
 
 interface IFowardConfig {
   proxy?: string[][];
   cors?: string[];
-  headers?: Array<[string, Record<string, string>]>;
+  headers?: Array<[string, RequestHeaderMap]>;
 }
 
 /**

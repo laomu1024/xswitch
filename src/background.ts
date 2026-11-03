@@ -28,6 +28,7 @@ import {
   convertCaptureGroupSyntax,
   generateHeaderRules,
   DNR_RESOURCE_TYPES,
+  RequestHeaderMap,
 } from './dnr-utils';
 
 const csmInstance = new ChromeStorageManager({
@@ -53,7 +54,7 @@ let conf: StorageJSON = {
 interface SingleConfig {
   [PROXY_STORAGE_KEY]: Array<[]>;
   [CORS_STORAGE]: string[];
-  [HEADER_STORAGE_KEY]: Array<[string, Record<string, string>]>;
+  [HEADER_STORAGE_KEY]: Array<[string, RequestHeaderMap]>;
 }
 
 interface StorageJSON {
@@ -329,7 +330,7 @@ let dnrUpdateChain: Promise<void> = Promise.resolve();
 function updateDNRRules(
   proxyRules: string[][],
   corsRules: string[],
-  headerRules: Array<[string, Record<string, string>]>
+  headerRules: Array<[string, RequestHeaderMap]>
 ): void {
   const entries: DnrRuleEntry[] = [
     ...generateRedirectRules(proxyRules, 1),
@@ -362,7 +363,7 @@ function refreshRulesFromStorage() {
   }, (result: any) => {
     let proxyRules: string[][] = [];
     let corsRules: string[] = [];
-    let headerRules: Array<[string, Record<string, string>]> = [];
+    let headerRules: Array<[string, RequestHeaderMap]> = [];
     // 当扩展被关闭时，清空所有 DNR 规则，确保转发不再生效
     // setChecked(true) 存入 Enabled.YES = 启用，setChecked(false) 存入 Enabled.NO = 禁用
     const enabled = result[DISABLED] !== Enabled.NO;

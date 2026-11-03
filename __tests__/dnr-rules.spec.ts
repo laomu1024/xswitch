@@ -146,6 +146,30 @@ describe('generateHeaderRules', () => {
     ]);
   });
 
+  test('对象和数组头值自动序列化为 JSON 字符串', () => {
+    const rules = generateHeaderRules([
+      [
+        'a.com',
+        {
+          'X-Context': { env: 'local', debug: true },
+          'X-Tags': ['frontend', 1],
+        },
+      ],
+    ]);
+    expect(rules[0].action.requestHeaders).toEqual([
+      {
+        header: 'X-Context',
+        operation: 'set',
+        value: '{"env":"local","debug":true}',
+      },
+      {
+        header: 'X-Tags',
+        operation: 'set',
+        value: '["frontend",1]',
+      },
+    ]);
+  });
+
   test('跳过空 header 或非法规则', () => {
     expect(
       generateHeaderRules([
