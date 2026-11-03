@@ -163,7 +163,9 @@ document.querySelectorAll('section[id]').forEach(function (s) { observer.observe
       try {
         if (dnrRegex(rule[0]).test(url)) {
           Object.keys(rule[1]).forEach(function (name) {
-            injected.push(name + ': ' + String(rule[1][name]));
+            var value = rule[1][name];
+            if (value === null || value === undefined) return;
+            injected.push(name + ': ' + (typeof value === 'object' ? JSON.stringify(value) : String(value)));
           });
           line(headerCard, '命中第 ' + (idx + 1) + ' 条：' + rule[0]);
         }

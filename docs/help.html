@@ -126,6 +126,17 @@
     background: var(--accent-soft); color: var(--accent); font-weight: 600; margin-right: 6px;
   }
 
+  /* 界面示意图与编号徽章 */
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 600; line-height: 1;
+  }
+  .ui-figure { margin: 18px 0; overflow-x: auto; }
+  .ui-figure svg { display: block; width: 100%; max-width: 780px; height: auto; }
+  .ui-figure figcaption { margin-top: 8px; font-size: 12.5px; color: var(--text-2); }
+
   a.ext { color: var(--accent); text-decoration: none; }
   a.ext:hover { text-decoration: underline; }
 
@@ -227,19 +238,105 @@
 
 <section id="ui">
   <h2><span class="no">02</span>界面与功能</h2>
-  <p>点击工具栏图标打开控制面板，主要区域如下：</p>
+  <p>点击工具栏图标打开控制面板，主要区域如下（示意图编号与表格一一对应）：</p>
+  <figure class="ui-figure">
+    <svg viewBox="0 0 780 520" role="img" aria-label="XSwitch 弹窗面板布局示意图，编号 1 至 9 与下表各区域一一对应">
+      <clipPath id="ui-panel"><rect x="60" y="70" width="660" height="400" rx="12"/></clipPath>
+
+      <!-- 浏览器工具栏：扩展图标与角标 -->
+      <rect x="60" y="10" width="660" height="42" rx="10" fill="#f1f4f8" stroke="#e5e8ec"/>
+      <text x="78" y="36" font-size="12" fill="#5c6570">浏览器工具栏</text>
+      <rect x="612" y="18" width="26" height="26" rx="7" fill="#1677ff"/>
+      <text x="625" y="36" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">X</text>
+      <rect x="630" y="34" width="20" height="13" rx="6.5" fill="#0b57d0"/>
+      <text x="640" y="44" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">3</text>
+      <circle cx="666" cy="31" r="9" fill="#1677ff"/>
+      <text x="666" y="35" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">7</text>
+
+      <!-- 弹窗主体 -->
+      <rect x="60" y="70" width="660" height="400" rx="12" fill="#ffffff" stroke="#d9dee5"/>
+      <g clip-path="url(#ui-panel)">
+        <rect x="60" y="70" width="180" height="400" fill="#fafbfc"/>
+      </g>
+      <line x1="240" y1="70" x2="240" y2="470" stroke="#e5e8ec"/>
+
+      <!-- 左侧规则列表 -->
+      <rect x="64" y="80" width="172" height="30" rx="6" fill="#e8f1ff"/>
+      <rect x="74" y="88" width="14" height="14" rx="3" fill="#1677ff"/>
+      <path d="M77 95 l3 3 l5 -6" stroke="#fff" stroke-width="1.8" fill="none"/>
+      <text x="96" y="100" font-size="12.5" fill="#1f2329">Current</text>
+      <text x="218" y="99" font-size="14" fill="#595959" text-anchor="middle">…</text>
+      <rect x="74" y="126" width="14" height="14" rx="3" fill="#1677ff"/>
+      <path d="M77 133 l3 3 l5 -6" stroke="#fff" stroke-width="1.8" fill="none"/>
+      <text x="96" y="138" font-size="12.5" fill="#1f2329">mock api</text>
+      <rect x="74" y="164" width="14" height="14" rx="3" fill="#fff" stroke="#c9cfd6"/>
+      <text x="96" y="176" font-size="12.5" fill="#1f2329">test rule</text>
+      <circle cx="196" cy="171" r="7" fill="#f5222d"/>
+      <text x="196" y="175" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">!</text>
+      <circle cx="80" cy="224" r="9" fill="#1677ff"/>
+      <text x="80" y="228" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">4</text>
+      <text x="96" y="228" font-size="12" fill="#5c6570">规则列表</text>
+      <rect x="72" y="428" width="156" height="26" rx="6" fill="#fff" stroke="#d9dee5"/>
+      <text x="82" y="445" font-size="11" fill="#9aa3ad">Search or add</text>
+
+      <!-- Monaco 编辑器（浅色配色） -->
+      <g font-family="'SF Mono', Menlo, Monaco, monospace" font-size="11.5" fill="#1f2329">
+        <text x="256" y="130">{</text>
+        <text x="270" y="150"><tspan fill="#0451a5">"proxy"</tspan><tspan>: [</tspan></text>
+        <text x="284" y="170"><tspan>[</tspan><tspan fill="#a31515">"https://a.com/(.*)"</tspan><tspan>,</tspan></text>
+        <text x="290" y="190"><tspan fill="#a31515">"http://127.0.0.1:8080/$1"</tspan><tspan>]</tspan></text>
+        <text x="270" y="210">],</text>
+        <text x="270" y="230"><tspan fill="#0451a5">"cors"</tspan><tspan>: [</tspan><tspan fill="#a31515">"127.0.0.1:9000"</tspan><tspan>]</tspan></text>
+        <text x="256" y="250">}</text>
+      </g>
+      <circle cx="262" cy="416" r="9" fill="#1677ff"/>
+      <text x="262" y="420" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">5</text>
+      <text x="278" y="420" font-size="12" fill="#5c6570">Monaco 编辑器</text>
+      <circle cx="420" cy="416" r="9" fill="#1677ff"/>
+      <text x="420" y="420" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">6</text>
+      <text x="436" y="420" font-size="12" fill="#5c6570">编辑即自动保存</text>
+
+      <!-- 右上角工具栏 -->
+      <circle cx="452" cy="92" r="9" fill="#1677ff"/>
+      <text x="452" y="96" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">1</text>
+      <rect x="468" y="83" width="34" height="18" rx="9" fill="#1677ff"/>
+      <circle cx="493" cy="92" r="7" fill="#fff"/>
+      <text x="524" y="97" font-size="13" fill="#595959" text-anchor="middle">&lt;/&gt;</text>
+      <text x="560" y="95" font-size="11" fill="#595959" text-anchor="middle">Docs</text>
+      <circle cx="592" cy="92" r="9" fill="#1677ff"/>
+      <text x="592" y="96" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">8</text>
+      <text x="624" y="95" font-size="18" fill="#595959" text-anchor="middle">…</text>
+      <circle cx="652" cy="92" r="9" fill="#1677ff"/>
+      <text x="652" y="96" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">9</text>
+
+      <!-- 「更多」菜单（展开态） -->
+      <rect x="480" y="112" width="236" height="136" rx="10" fill="#fff" stroke="#e5e8ec"/>
+      <text x="494" y="134" font-size="12" fill="#1677ff">✓</text>
+      <text x="514" y="134" font-size="12" fill="#1f2329">Enable Clear Cache</text>
+      <circle cx="694" cy="130" r="8" fill="#1677ff"/>
+      <text x="694" y="134" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">2</text>
+      <text x="494" y="162" font-size="12" fill="#1677ff">✓</text>
+      <text x="514" y="162" font-size="12" fill="#1f2329">Enable CORS</text>
+      <circle cx="694" cy="158" r="8" fill="#1677ff"/>
+      <text x="694" y="162" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">3</text>
+      <line x1="492" y1="180" x2="704" y2="180" stroke="#e5e8ec"/>
+      <text x="514" y="202" font-size="12" fill="#1f2329">Export config</text>
+      <text x="514" y="230" font-size="12" fill="#1f2329">Import config</text>
+    </svg>
+    <figcaption>弹窗面板布局示意（非真实截图）：②③ 位于右上角「更多」菜单内，⑧ 为独立 Docs 按钮，⑦ 为浏览器工具栏上的扩展图标角标。</figcaption>
+  </figure>
   <table>
-    <thead><tr><th>区域 / 开关</th><th>作用</th></tr></thead>
+    <thead><tr><th>编号</th><th>区域 / 开关</th><th>作用</th></tr></thead>
     <tbody>
-      <tr><td>全局启用开关</td><td>总开关。关闭后所有转发规则立即失效（图标变灰），规则本身保留。</td></tr>
-      <tr><td>禁用缓存开关</td><td>开启后每次保存规则自动清缓存，确保加载最新资源。</td></tr>
-      <tr><td>CORS 开关</td><td>单独启停 <code class="inline">cors</code> 跨域改写，不影响转发规则。</td></tr>
-      <tr><td>左侧规则列表</td><td>展示所有规则分组。点击条目切换编辑对象，勾选框决定该分组是否参与生效；支持搜索过滤、Pin 置顶、hover 三点菜单重命名/删除、拖拽排序。分组名后出现红色 <code class="inline">!</code> 表示该组 JSON 格式有误，悬停可看具体原因，这组规则不会生效。</td></tr>
-      <tr><td>Monaco 编辑器</td><td>编辑当前条目的 JSONC 规则，<code class="inline">//</code> 注释会被保留；输入 <code class="inline">rule</code> 可快速补全一条代理规则模板。</td></tr>
-      <tr><td>保存（⌘/Ctrl + S）</td><td>保存后规则立即编译为 DNR 动态规则并生效，无需重启浏览器。</td></tr>
-      <tr><td>图标角标</td><td>蓝色数字 = 当前生效的 proxy + headers 规则条数；红色 <code class="inline">!</code> = 有规则被浏览器拒绝（如正则不合法），其余规则仍然生效，具体原因可在 Service Worker 控制台查看。</td></tr>
-      <tr><td>工具栏「Docs」按钮</td><td>帮助文档入口，点击在新标签页打开本帮助页（随插件内置、离线可用）。</td></tr>
-      <tr><td>右上角「更多」菜单</td><td>导出全部配置为 JSON、导入 JSON（重名时可选覆盖/重命名导入）。</td></tr>
+      <tr><td><span class="num">1</span></td><td>全局启用开关</td><td>总开关。关闭后所有转发规则立即失效（图标变灰），规则本身保留。</td></tr>
+      <tr><td><span class="num">2</span></td><td>禁用缓存开关</td><td>「更多」菜单 → <code class="inline">Enable Clear Cache</code>。开启后每次保存规则自动清缓存，确保加载最新资源。</td></tr>
+      <tr><td><span class="num">3</span></td><td>CORS 开关</td><td>「更多」菜单 → <code class="inline">Enable CORS</code>。单独启停 <code class="inline">cors</code> 跨域改写，不影响转发规则。</td></tr>
+      <tr><td><span class="num">4</span></td><td>左侧规则列表</td><td>展示所有规则分组。点击条目切换编辑对象，勾选框决定该分组是否参与生效；支持搜索过滤、Pin 置顶、hover 三点菜单重命名/复制/删除、拖拽排序。分组名后出现红色 <code class="inline">!</code> 表示该组 JSON 格式有误，悬停可看具体原因，这组规则不会生效。</td></tr>
+      <tr><td><span class="num">5</span></td><td>Monaco 编辑器</td><td>编辑当前条目的 JSONC 规则，<code class="inline">//</code> 注释会被保留；输入 <code class="inline">rule</code> 可快速补全一条代理规则模板。</td></tr>
+      <tr><td><span class="num">6</span></td><td>自动保存</td><td>编辑内容即时保存并编译为 DNR 动态规则生效，无需重启浏览器；<code class="inline">⌘/Ctrl + S</code> 仅用于拦截浏览器默认的保存弹窗。</td></tr>
+      <tr><td><span class="num">7</span></td><td>图标角标</td><td>蓝色数字 = 当前生效的 proxy + headers 规则条数；红色 <code class="inline">!</code> = 有规则被浏览器拒绝（如正则不合法），其余规则仍然生效，具体原因可在 Service Worker 控制台查看。</td></tr>
+      <tr><td><span class="num">8</span></td><td>Docs 帮助入口</td><td>工具栏独立 <code class="inline">Docs</code> 按钮，点击在新标签页打开本帮助页（随插件内置、离线可用）。</td></tr>
+      <tr><td><span class="num">9</span></td><td>右上角「更多」菜单</td><td>提供禁用缓存、CORS 开关，以及导出全部配置、导入 JSON（重名时可选覆盖/重命名导入）。</td></tr>
     </tbody>
   </table>
   <div class="tip">导入的文件若与现有分组重名，可选择「覆盖导入」或「重命名导入」（自动追加时间戳后缀，如 <code class="inline">MyRule_20260612-180530</code>），也可取消。</div>
@@ -336,7 +433,7 @@
   <span class="c">// 命中 api.example.com 下所有路径（含根路径）</span>
   [
     <span class="s">"https://api.example.com(/.*)?"</span>,
-    { <span class="s">"X-Debug"</span>: <span class="s">"1"</span>, <span class="s">"X-Env"</span>: <span class="s">"local"</span> }
+    { <span class="s">"X-Debug"</span>: <span class="s">"1"</span>, <span class="s">"X-Env"</span>: <span class="s">"local"</span>, <span class="s">"X-Meta"</span>: { <span class="s">"debug"</span>: <span class="k">true</span> } }
   ],
   <span class="c">// 也支持捕获组等任意合法正则</span>
   [
@@ -346,7 +443,7 @@
 ]</pre></div>
   <ul>
     <li>同名请求头已存在时会被<strong>覆盖</strong>（set 语义）。</li>
-    <li>头值允许数字、布尔，会自动转成字符串；值为 <code class="inline">null</code>/<code class="inline">undefined</code> 的项和空对象会被跳过。</li>
+    <li>头值允许数字、布尔，会自动转成字符串；对象和数组会自动序列化为 JSON 字符串；值为 <code class="inline">null</code>/<code class="inline">undefined</code> 的项和空对象会被跳过。</li>
   </ul>
   <div class="warn"><code class="inline">Host</code>、<code class="inline">Content-Length</code> 等浏览器保留头无法修改，这是浏览器安全限制，并非插件缺陷。</div>
 </section>
