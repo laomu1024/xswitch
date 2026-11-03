@@ -779,10 +779,10 @@ async function init() {
 
   renderTabs();
 
-  // 延迟加载 Monaco（首屏 UI 已渲染完毕）
-  requestAnimationFrame(() => {
+  // 隐藏中的扩展弹窗可能暂停动画帧，使用宏任务确保 Monaco 始终开始加载
+  setTimeout(() => {
     loadMonacoEditor((currentConfig as string) || DEFAULT_DATA);
-  });
+  }, 0);
 
   // 阻止 Ctrl/Cmd+S
   document.addEventListener('keydown', (e) => {

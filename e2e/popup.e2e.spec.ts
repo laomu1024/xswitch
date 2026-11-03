@@ -292,7 +292,8 @@ async function waitForEditorReady(page: Page): Promise<number> {
         document.querySelectorAll('.monaco-editor').length > 0
       );
     },
-    { timeout: THRESHOLDS.editorReady }
+    undefined,
+    { polling: 100, timeout: THRESHOLDS.editorReady }
   );
   return Date.now() - start;
 }
@@ -342,6 +343,21 @@ test.describe('Popup 功能测试', () => {
     const value = await getEditorValue(page);
     // 编辑器应包含 proxy 配置结构
     expect(value).toContain('"proxy"');
+
+    await closePopup(page, cdp);
+  });
+
+  test('动画帧不可用时仍会加载 Monaco', async () => {
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      window.requestAnimationFrame = () => 0;
+    });
+    await page.goto(`chrome-extension://${extensionId}/XSwitch.html`, {
+      waitUntil: 'domcontentloaded',
+    });
+    const cdp = await startCoverage(page);
+
+    await waitForEditorReady(page);
 
     await closePopup(page, cdp);
   });
