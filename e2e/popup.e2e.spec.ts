@@ -328,8 +328,8 @@ test.describe('Popup 功能测试', () => {
     await expect(page.locator('.xswitch-container')).toBeVisible();
     // 底部工具栏开关（原生自定义 switch）
     await expect(page.locator('.xs-switch')).toBeVisible();
-    // "Add a rule" 输入框
-    await expect(page.locator('input[placeholder="Add a rule"]')).toBeVisible();
+    // "Search or add" 输入框
+    await expect(page.locator('input[placeholder="Search or add"]')).toBeVisible();
     // 默认 "Current" 规则项存在
     await expect(page.locator('.xswitch-tabs li', { hasText: 'Current' })).toBeVisible();
 
@@ -388,7 +388,7 @@ test.describe('Popup 功能测试', () => {
     await waitForEditorReady(page);
 
     const ruleName = `E2E-Test-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.fill(ruleName);
     await input.press('Enter');
 
@@ -476,7 +476,7 @@ test.describe('Popup 功能测试', () => {
 
     // 添加新规则组
     const ruleName = `Template-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.click();
     await input.fill(ruleName);
     await input.press('Enter');
@@ -704,7 +704,7 @@ test.describe('Popup 功能测试', () => {
 
     // 先添加一个规则组
     const ruleName = `Rename-Src-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.fill(ruleName);
     await input.press('Enter');
     const item = page.locator('.xswitch-tabs li', { hasText: ruleName });
@@ -742,7 +742,7 @@ test.describe('Popup 功能测试', () => {
 
     // 添加一个规则组
     const ruleName = `Checkbox-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.fill(ruleName);
     await input.press('Enter');
     const item = page.locator('.xswitch-tabs li', { hasText: ruleName });
@@ -916,7 +916,7 @@ test.describe('Popup 功能测试', () => {
     await waitForEditorReady(page);
 
     const ruleName = `BtnAdd-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.fill(ruleName);
 
     // 点击 ✎ 按钮而非按 Enter
@@ -969,7 +969,7 @@ test.describe('Popup 功能测试', () => {
     // 添加两个规则组（显式点击输入框确保焦点）
     const name1 = `Drag-A-${Date.now()}`;
     const name2 = `Drag-B-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
 
     await input.click();
     await input.fill(name1);
@@ -1089,7 +1089,7 @@ test.describe('Popup 性能测试', () => {
 
     // 先添加一个规则组
     const ruleName = `Perf-Tab-${Date.now()}`;
-    const input = page.locator('input[placeholder="Add a rule"]');
+    const input = page.locator('input[placeholder="Search or add"]');
     await input.fill(ruleName);
     await input.press('Enter');
     await expect(page.locator('.xswitch-tabs li', { hasText: ruleName })).toBeVisible();

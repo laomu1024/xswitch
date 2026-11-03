@@ -9,20 +9,20 @@ describe('no rules', () => {
   test('no forward when no rules', () => {
     expect(
       // @ts-ignore
-      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: 1 })
+      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: '1' })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
   });
@@ -33,13 +33,13 @@ describe('rule[1] is not string', () => {
     forward.config.proxy = [['g.alicdn.com']];
     expect(
       // @ts-ignore
-      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: 1 })
+      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: '1' })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
   });
@@ -49,13 +49,13 @@ describe('rule[1] is not string', () => {
     forward.config.proxy = [['g.alicdn.com', ['a', 'b']]];
     expect(
       // @ts-ignore
-      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: 1 })
+      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: '1' })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
   });
@@ -65,13 +65,13 @@ describe('rule[1] is not string', () => {
     forward.config.proxy = [['g.alicdn.com', {}]];
     expect(
       // @ts-ignore
-      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: 1 })
+      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: '1' })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
   });
@@ -84,7 +84,7 @@ describe('chrome-extension://', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'chrome-extension://xxxxx/a.js',
-        requestId: 1
+        requestId: '1'
       })
     ).toEqual({});
   });
@@ -94,7 +94,7 @@ describe('chrome-extension://', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'chrome-extension://xxxxx/a.js',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({});
   });
@@ -104,13 +104,13 @@ describe('same request id should not forward', () => {
   test('no forward', () => {
     expect(
       // @ts-ignore
-      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: 1 })
+      forward.redirectToMatchingRule({ url: 'g.alicdn.com', requestId: '1' })
     ).toEqual({});
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com??a.js,b.js,c.js',
-        requestId: 1
+        requestId: '1'
       })
     ).toEqual({});
   });
@@ -123,7 +123,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2');
 
@@ -131,7 +131,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com#aaaa',
-        requestId: 2
+        requestId: '2'
       })
     ).toEqual({
       redirectUrl: 'https://g.alicdn.com?t=2#aaaa'
@@ -140,7 +140,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/??a.js,b.js,c.js',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2/??a.js,b.js,c.js');
   });
@@ -153,7 +153,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com?t=1&k=2',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2&k=2');
 
@@ -161,7 +161,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com#aaaa',
-        requestId: 2
+        requestId: '2'
       }).redirectUrl
     ).toBeFalsy();
 
@@ -169,7 +169,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com?t=1#aaaa',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2#aaaa');
   });
@@ -181,7 +181,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://a.com/??a.js,b.js',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://b.com/??a.js,b.js');
 
@@ -189,7 +189,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/#aaaa',
-        requestId: 2
+        requestId: '2'
       }).redirectUrl
     ).toBeFalsy();
 
@@ -197,7 +197,7 @@ describe('string urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://a.com/??a.js,b.js?t=1#aaa',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://b.com/??a.js,b.js?t=1#aaa');
   });
@@ -211,7 +211,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g1.alicdn.com',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toBeFalsy();
 
@@ -219,7 +219,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com',
-        requestId: 2
+        requestId: '2'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2');
 
@@ -227,14 +227,14 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com#aaaa',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2#aaaa');
     expect(
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/??a.js,b.js,c.js',
-        requestId: 4
+        requestId: '4'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2/??a.js,b.js,c.js');
   });
@@ -247,7 +247,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com?t=1&k=2',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2&k=2');
 
@@ -255,7 +255,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com#aaaa',
-        requestId: 2
+        requestId: '2'
       }).redirectUrl
     ).toBeFalsy();
 
@@ -263,7 +263,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com?t=1#aaaa',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://g.alicdn.com?t=2#aaaa');
   });
@@ -276,7 +276,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/??a.js,b.js?t=1',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://alinw.alicdn.com/??a.js,b.js?t=1');
 
@@ -284,7 +284,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/#aaaa',
-        requestId: 2
+        requestId: '2'
       }).redirectUrl
     ).toBeFalsy();
 
@@ -292,7 +292,7 @@ describe('reg urls', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/??a.js,b.js?t=1#aaa',
-        requestId: 3
+        requestId: '3'
       }).redirectUrl
     ).toEqual('https://alinw.alicdn.com/??a.js,b.js?t=1#aaa');
   });
@@ -311,7 +311,7 @@ describe('multiple rules', () => {
       // @ts-ignore
       forward.redirectToMatchingRule({
         url: 'https://g.alicdn.com/platform/daily-test/isDaily.js',
-        requestId: 1
+        requestId: '1'
       }).redirectUrl
     ).toEqual('https://alinw.alicdn.com/platform/daily-test/isDaily.json');
   });
