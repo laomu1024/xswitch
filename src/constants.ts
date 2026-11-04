@@ -88,7 +88,6 @@ export const DEFAULT_DATA = `{
   // Use IntelliSense to learn about possible links.
   // Type \`rule\` to quick insert rule.
   // 输入 rule 来快速插入规则
-  // For more information, visit: https://github.com/yize/xswitch
   "proxy": [
     [
       "https://unpkg.com/react@16.4.1/umd/react.production.min.js",
