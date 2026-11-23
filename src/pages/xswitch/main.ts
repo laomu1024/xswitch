@@ -4,8 +4,8 @@
  * 性能优化：
  * 1. 移除 React 19 + Antd 6（原 bundle 612KB → 预计 <30KB）
  * 2. Monaco Editor 延迟加载（首屏不阻塞）
- * 3. 初始化 storage 读取改为并行 Promise.all
- * 4. saveConfig 增加防抖（300ms）
+ * 3. 初始化状态使用单次 Storage 快照，错误校验后置
+ * 4. saveConfig 增加防抖（300ms），已有配置打开时不再原样保存
  */
 import {
   MONACO_VS_PATH,
@@ -25,19 +25,17 @@ import {
   getConfig,
   saveConfig,
   setChecked as setCheckedStorage,
-  getChecked,
   openLink,
-  getEditingConfigKey,
   setEditingConfigKey,
   setConfigItems,
   setConfigItemPinned,
   getConfigItems,
   getConfigErrors,
+  getPopupSnapshot,
   removeUnusedItems,
   exportAllConfigs,
   importConfigs,
   detectImportConflicts,
-  getOptions,
   setOptions,
 } from '../../chrome-storage';
 import type { ExportConfigData } from '../../chrome-storage';
@@ -104,7 +102,7 @@ function debouncedSave() {
 
 async function refreshConfigErrors() {
   configErrors = await getConfigErrors();
-  renderTabs();
+  if (!tabsEl.querySelector('.rename-input')) renderTabs();
 }
 
 // ---- 渲染规则列表 ----
@@ -651,11 +649,6 @@ function initEditor(config: string) {
   editorContainer.innerHTML = '';
   editor = monaco.editor.create(editorContainer, getEditorConfig(config));
 
-  // 初始保存
-  if (editingKey) {
-    saveConfig(editor.getValue(), editingKey).then(refreshConfigErrors);
-  }
-
   // 内容变化 → 防抖保存
   editor.onDidChangeModelContent(() => {
     debouncedSave();
@@ -754,35 +747,37 @@ async function init() {
     },
   });
 
-  // 并行读取所有初始状态（优化：原代码为串行 4 次 await）
-  const [editingConfigKey, configItems, enabledState, opts, errors] = await Promise.all([
-    getEditingConfigKey(),
-    getConfigItems(),
-    getChecked(),
-    getOptions(),
-    getConfigErrors(),
-  ]);
-
-  editingKey = editingConfigKey;
-  items = Array.from(configItems as ConfigItem[]);
-  configErrors = errors;
-  checked = enabledState !== Enabled.NO;
-  clearCacheEnabled = (opts as any).clearCacheEnabled !== Enabled.NO;
-  corsEnabled = (opts as any).corsEnabled !== Enabled.NO;
+  const snapshot = await getPopupSnapshot();
+  editingKey = snapshot.editingConfigKey;
+  items = Array.from(snapshot.configItems as ConfigItem[]);
+  checked = snapshot.enabledState !== Enabled.NO;
+  clearCacheEnabled = snapshot.options.clearCacheEnabled !== Enabled.NO;
+  corsEnabled = snapshot.options.corsEnabled !== Enabled.NO;
 
   // 更新开关状态
   toggleEl.classList.toggle('xs-switch-checked', checked);
   toggleEl.setAttribute('aria-checked', String(checked));
 
-  // 读取当前编辑的配置
-  const currentConfig = await getConfig(editingKey);
-
   renderTabs();
 
-  // 隐藏中的扩展弹窗可能暂停动画帧，使用宏任务确保 Monaco 始终开始加载
-  setTimeout(() => {
-    loadMonacoEditor((currentConfig as string) || DEFAULT_DATA);
-  }, 0);
+  // 首帧后再执行重任务；隐藏弹窗不触发 rAF 时用定时器兜底
+  let deferredStarted = false;
+  const startDeferredWork = () => {
+    if (deferredStarted) return;
+    deferredStarted = true;
+    const currentConfig = (snapshot.currentConfig as string) || DEFAULT_DATA;
+    loadMonacoEditor(currentConfig);
+    if (editingKey && !Object.prototype.hasOwnProperty.call(snapshot.configs, editingKey)) {
+      saveConfig(currentConfig, editingKey).then(refreshConfigErrors);
+    } else {
+      getConfigErrors(snapshot.configs).then((errors) => {
+        configErrors = errors;
+        if (!tabsEl.querySelector('.rename-input')) renderTabs();
+      });
+    }
+  };
+  requestAnimationFrame(() => setTimeout(startDeferredWork, 0));
+  setTimeout(startDeferredWork, 100);
 
   // 阻止 Ctrl/Cmd+S
   document.addEventListener('keydown', (e) => {

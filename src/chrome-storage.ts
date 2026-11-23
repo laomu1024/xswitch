@@ -22,6 +22,15 @@ interface OptionsStorage {
   [CORS_ENABLED_STORAGE_KEY]: string;
 }
 
+export interface PopupSnapshot {
+  editingConfigKey: string;
+  configItems: any;
+  enabledState: string;
+  options: OptionsStorage;
+  currentConfig: any;
+  configs: Record<string, string>;
+}
+
 const LOCAL_STORAGE_PREFIX = 'xswitch_';
 
 /**
@@ -228,8 +237,10 @@ export function getAllConfigs(): Promise<Record<string, string>> {
 /**
  * 逐组校验已保存的 JSONC，返回 id → 错误信息。合法的分组不出现在结果里。
  */
-export async function getConfigErrors(): Promise<Record<string, string>> {
-  const raw = await getAllConfigs();
+export async function getConfigErrors(
+  configs?: Record<string, string>
+): Promise<Record<string, string>> {
+  const raw = configs || await getAllConfigs();
   const errors: Record<string, string> = {};
   Object.keys(raw).forEach((id) => {
     if (typeof raw[id] !== 'string') {
@@ -241,6 +252,45 @@ export async function getConfigErrors(): Promise<Record<string, string>> {
     }
   });
   return errors;
+}
+
+export function getPopupSnapshot(): Promise<PopupSnapshot> {
+  const defaultItems = [{ id: '0', name: 'Current', active: true }];
+  return new Promise((resolve) => {
+    csmInstance.get({
+      [EDITING_CONFIG_KEY]: '0',
+      [TAB_LIST]: defaultItems,
+      [DISABLED]: Enabled.YES,
+      [CLEAR_CACHE_ENABLED]: Enabled.YES,
+      [CORS_ENABLED_STORAGE_KEY]: Enabled.YES,
+      [JSONC_CONFIG]: {},
+    }, (result: any) => {
+      const editingConfigKey = result[EDITING_CONFIG_KEY];
+      const storedConfigs = result[JSONC_CONFIG];
+      const configs = storedConfigs &&
+        typeof storedConfigs === 'object' &&
+        !Array.isArray(storedConfigs)
+        ? storedConfigs
+        : {};
+      let currentConfig = '';
+      if (editingConfigKey) {
+        currentConfig = typeof storedConfigs === 'string'
+          ? storedConfigs
+          : configs[editingConfigKey] || DEFAULT_DATA;
+      }
+      resolve({
+        editingConfigKey,
+        configItems: result[TAB_LIST],
+        enabledState: result[DISABLED],
+        options: {
+          [CLEAR_CACHE_ENABLED]: result[CLEAR_CACHE_ENABLED],
+          [CORS_ENABLED_STORAGE_KEY]: result[CORS_ENABLED_STORAGE_KEY],
+        },
+        currentConfig,
+        configs,
+      });
+    });
+  });
 }
 
 export function getActiveKeys(): Promise<any> {

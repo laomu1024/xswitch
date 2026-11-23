@@ -32,10 +32,12 @@ const store: Record<string, string> = {};
 import { JSONC2JSON, JSON_Parse } from '../src/utils';
 import { stripJsonComments } from '../src/strip-json-comments';
 import {
+  ChromeStorageManager,
   getConfig,
   saveConfig,
   getConfigItems,
-  getEditingConfigKey,
+  getPopupSnapshot,
+  getConfigErrors,
   removeUnusedItems,
 } from '../src/chrome-storage';
 import { JSONC_CONFIG, JSON_CONFIG, TAB_LIST, EDITING_CONFIG_KEY } from '../src/constants';
@@ -198,24 +200,23 @@ describe('Performance: 模拟 popup 初始化序列', () => {
     seedStorage(20, 100);
   });
 
-  test('完整初始化序列（串行 4 次读取）应在 500ms 内完成', async () => {
-    const start = now();
+  test('弹窗初始快照只读取一次存储并复用配置校验', async () => {
+    const getSpy = jest.spyOn(ChromeStorageManager.prototype, 'get');
 
-    // 模拟 xswitch.tsx useEffect 中的初始化序列
-    const editingConfigKey = await getEditingConfigKey();
-    const config = await getConfig(editingConfigKey);
-    const configItems = await getConfigItems();
-    removeUnusedItems();
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    try {
+      const snapshot = await getPopupSnapshot();
+      expect(snapshot.editingConfigKey).toBe('0');
+      expect(typeof snapshot.currentConfig).toBe('string');
+      expect(snapshot.configItems.length).toBe(20);
+      expect(getSpy).toHaveBeenCalledTimes(1);
 
-    const elapsed = now() - start;
-
-    expect(editingConfigKey).toBe('0');
-    expect(typeof config).toBe('string');
-    expect(configItems.length).toBe(20);
-    // 注意：真实环境中每次 chrome.storage IPC 额外增加 5-20ms 延迟，
-    // 此处仅测试数据序列化/反序列化开销
-    expect(elapsed).toBeLessThan(500);
+      snapshot.configs['0'] = '{ invalid';
+      const errors = await getConfigErrors(snapshot.configs);
+      expect(errors['0']).toBeTruthy();
+      expect(getSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      getSpy.mockRestore();
+    }
   });
 
   test('连续快速 saveConfig（模拟无防抖输入）10 次应在 2s 内完成', async () => {

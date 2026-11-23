@@ -344,6 +344,11 @@ test.describe('Popup 功能测试', () => {
     // 编辑器应包含 proxy 配置结构
     expect(value).toContain('"proxy"');
 
+    const stored = await page.evaluate(() => new Promise<any>((resolve) => {
+      chrome.storage.local.get({ config: {} }, (result: any) => resolve(result.config));
+    }));
+    expect(Array.isArray(stored['0']?.proxy)).toBe(true);
+
     await closePopup(page, cdp);
   });
 
@@ -358,6 +363,28 @@ test.describe('Popup 功能测试', () => {
     const cdp = await startCoverage(page);
 
     await waitForEditorReady(page);
+
+    await closePopup(page, cdp);
+  });
+
+  test('Monaco 在规则列表渲染后开始加载', async () => {
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      const originalAppendChild = HTMLHeadElement.prototype.appendChild;
+      HTMLHeadElement.prototype.appendChild = function (node: any) {
+        if (node instanceof HTMLScriptElement && node.src.includes('/editor/editor.main.js')) {
+          (window as any).__monacoStartedAfterTabs = !!document.querySelector('.xswitch-tabs li');
+        }
+        return originalAppendChild.call(this, node);
+      };
+    });
+    await page.goto(`chrome-extension://${extensionId}/XSwitch.html`, {
+      waitUntil: 'domcontentloaded',
+    });
+    const cdp = await startCoverage(page);
+
+    await waitForEditorReady(page);
+    expect(await page.evaluate(() => (window as any).__monacoStartedAfterTabs)).toBe(true);
 
     await closePopup(page, cdp);
   });
