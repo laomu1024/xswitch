@@ -363,7 +363,7 @@
     <li><strong>整条 URL 匹配</strong>：模式里写一条完整 URL（如 <code class="inline">https://a.com/x.js</code>），只有请求 URL 与它完全一致才命中；要覆盖某域名下的所有路径，需要补 <code class="inline">/(.*)</code> 之类的尾部。</li>
     <li><strong>替换目标 = 全新 URL</strong>：转发后的地址由「目标」整串重建，原 URL 中没有被捕获组引用的部分会丢失，需要保留时要用 <code class="inline">(.*)</code> 捕获、目标里用 <code class="inline">$1</code>、<code class="inline">$2</code> 引用。</li>
     <li><strong>RE2 限制</strong>：不支持先行断言 <code class="inline">(?=</code>、后行断言 <code class="inline">(?&lt;!</code> 等语法；不合法的规则会被浏览器拒绝。</li>
-    <li><strong>适用资源类型</strong>：页面（主框架/子框架）、XHR/fetch、脚本、样式表、图片、字体、其他；<u>WebSocket、媒体类请求不适用</u>。</li>
+    <li><strong>适用资源类型</strong>：<code class="inline">proxy</code>/<code class="inline">cors</code> 支持页面（主框架/子框架）、XHR/fetch、脚本、样式表、图片、字体、其他；<code class="inline">headers</code> 在此基础上额外支持 WebSocket 握手请求（连接建立后的数据帧不支持）；媒体类请求不适用。</li>
   </ul>
   <div class="warn">想让 <code class="inline">.</code>、<code class="inline">?</code>、<code class="inline">+</code> 在 proxy/headers 模式中按字面匹配时，请写成 <code class="inline">\.</code>、<code class="inline">\?</code>、<code class="inline">\+</code>；它们默认都是正则量词。cors 字段则相反——按字面处理，不是正则。</div>
 </section>

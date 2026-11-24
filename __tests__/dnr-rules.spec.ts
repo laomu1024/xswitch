@@ -115,10 +115,19 @@ describe('generateHeaderRules', () => {
       },
       condition: {
         regexFilter: 'https://api.example.com',
-        resourceTypes: DNR_RESOURCE_TYPES,
+        resourceTypes: [...DNR_RESOURCE_TYPES, 'websocket'],
       },
     });
     expect(rules[0].action).not.toHaveProperty('redirect');
+  });
+
+  test('支持 WebSocket 握手请求，且不扩大通用资源类型范围', () => {
+    const rules = generateHeaderRules([
+      ['wss://socket.example.com(/.*)?', { 'X-Debug': '1' }],
+    ]);
+
+    expect(rules[0].condition.resourceTypes).toContain('websocket');
+    expect(DNR_RESOURCE_TYPES).not.toContain('websocket');
   });
 
   test('规则 ID 从指定起始值递增', () => {

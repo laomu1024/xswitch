@@ -17,6 +17,8 @@ export const DNR_RESOURCE_TYPES = [
   'other',
 ];
 
+const HEADER_RESOURCE_TYPES = [...DNR_RESOURCE_TYPES, 'websocket'];
+
 export type RequestHeaderMap = Record<
   string,
   string | number | boolean | object
@@ -67,7 +69,7 @@ export function generateHeaderRules(
       },
       condition: {
         regexFilter: pattern,
-        resourceTypes: DNR_RESOURCE_TYPES,
+        resourceTypes: HEADER_RESOURCE_TYPES,
       },
     });
   }
