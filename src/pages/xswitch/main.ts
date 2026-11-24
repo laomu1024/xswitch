@@ -382,7 +382,7 @@ async function addRule() {
 }
 
 // ---- 工具栏 ----
-function renderToolbar() {
+function renderToolbar(container: HTMLElement) {
   const toolbar = createEl('div', { className: 'toolbar-area' });
 
   // 开关
@@ -404,32 +404,39 @@ function renderToolbar() {
   toolbar.appendChild(toggleEl);
 
   // 新窗口打开
-  const newTabLink = createEl('a', { className: 'toolbar-action toolbar-newtab', title: 'Open in new tab', href: '#' });
-  newTabLink.innerHTML = '&#60;/&#62;';
-  newTabLink.addEventListener('click', (e) => {
-    e.preventDefault();
+  const newTabButton = createEl('button', {
+    className: 'toolbar-action toolbar-newtab',
+    title: 'Open in new tab',
+    type: 'button',
+  }, 'New tab');
+  newTabButton.addEventListener('click', () => {
     openLink(POPUP_HTML_PATH, true);
   });
-  toolbar.appendChild(newTabLink);
+  toolbar.appendChild(newTabButton);
 
   // 帮助文档入口
-  const docsLink = createEl('a', { className: 'toolbar-action toolbar-docs', title: '帮助文档与规则示例', href: '#' });
-  docsLink.textContent = 'Docs';
-  docsLink.addEventListener('click', (e) => {
-    e.preventDefault();
+  const docsButton = createEl('button', {
+    className: 'toolbar-action toolbar-docs',
+    title: '帮助文档与规则示例',
+    type: 'button',
+  }, 'Docs');
+  docsButton.addEventListener('click', () => {
     openLink(HELP_DOC_PATH, true);
   });
-  toolbar.appendChild(docsLink);
+  toolbar.appendChild(docsButton);
 
   // 更多菜单
-  const moreLink = createEl('a', { className: 'toolbar-action toolbar-more', title: 'More actions', href: '#' });
-  moreLink.textContent = '⋯';
-  moreLink.addEventListener('click', (e) => {
-    e.preventDefault();
+  const moreButton = createEl('button', {
+    className: 'toolbar-action toolbar-more',
+    title: 'More actions',
+    type: 'button',
+    'aria-haspopup': 'menu',
+  }, 'More');
+  moreButton.addEventListener('click', (e) => {
     e.stopPropagation();
-    showMoreMenu(moreLink);
+    showMoreMenu(moreButton);
   });
-  toolbar.appendChild(moreLink);
+  toolbar.appendChild(moreButton);
 
   // 隐藏的文件输入
   const fileInput = createEl('input', {
@@ -441,7 +448,7 @@ function renderToolbar() {
   fileInput.addEventListener('change', handleImportFile);
   toolbar.appendChild(fileInput);
 
-  document.body.appendChild(toolbar);
+  container.appendChild(toolbar);
 }
 
 function showMoreMenu(anchor: Element) {
@@ -667,6 +674,11 @@ function initEditor(config: string) {
 // ---- 初始化 ----
 async function init() {
   // 构建 DOM 骨架
+  const root = document.getElementById('root')!;
+  const header = createEl('header', { className: 'xswitch-header' });
+  header.appendChild(createEl('div', { className: 'xswitch-title' }, 'XSwitch-v3'));
+  root.appendChild(header);
+
   const wrapper = createEl('div', { className: 'xswitch-wrapper' });
   const leftArea = createEl('div', { className: 'xswitch-left-area' });
   tabsEl = createEl('ul', { className: 'xswitch-tabs' }) as HTMLUListElement;
@@ -702,9 +714,9 @@ async function init() {
 
   wrapper.appendChild(leftArea);
   wrapper.appendChild(editorContainer);
-  document.getElementById('root')!.appendChild(wrapper);
+  root.appendChild(wrapper);
 
-  renderToolbar();
+  renderToolbar(header);
 
   // 暴露 window.xswitch，方便控制台或自动化脚本读写配置
   installXSwitchApi({
