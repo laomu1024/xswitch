@@ -6,7 +6,7 @@
   "manifest_version": 3,
   "action": {
     "default_icon": "images/grey_128.png",
-    "default_title": "XSwitch",
+    "default_title": "XSwitch-v3",
     "default_popup": "XSwitch.html"
   },
   "permissions": [
