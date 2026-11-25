@@ -1,5 +1,6 @@
 const path = require('path');
 const { rspack } = require('@rspack/core');
+const { version } = require('./manifest.json');
 
 const isDev = process.env.RSPACK_DEV === '1';
 
@@ -55,6 +56,7 @@ const devConfig = {
   plugins: [
     new rspack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify('development'),
+      __XS_VERSION__: JSON.stringify(version),
     }),
   ],
   devServer: {
@@ -110,6 +112,7 @@ const prodConfig = {
   plugins: [
     new rspack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify('production'),
+      __XS_VERSION__: JSON.stringify(version),
     }),
   ],
   target: 'web',
