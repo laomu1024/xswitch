@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://chromewebstore.google.com/detail/xswitch-v3/dgocjnalnkkghhpdfgjinkhjigkggjdg?hl=zh-CN&utm_source=ext_sidebar">
-  <img width="440" src="https://img.alicdn.com/tfs/TB1yll4lyqAXuNjy1XdXXaYcVXa-880-560.png" alt="XSwitch">
+  <img width="440" src="https://img.alicdn.com/tfs/TB1yll4lyqAXuNjy1XdXXaYcVXa-880-560.png" alt="XSwitch-v3">
 </a>
 
 # XSwitch-v3
@@ -18,7 +18,7 @@
 
 ## 📖 简介
 
-XSwitch 是一款用于**重定向和转发 HTTP 请求 URL** 的 [Chrome 浏览器插件][link-cws]。它基于浏览器原生 `declarativeNetRequest` API（Manifest V3），安全性和性能都有保障，帮助开发者在本地开发时轻松地把线上资源代理到本地服务。
+XSwitch-v3 是一款用于**重定向和转发 HTTP 请求 URL** 的 [Chrome 浏览器插件][link-cws]。它基于浏览器原生 `declarativeNetRequest` API（Manifest V3），安全性和性能都有保障，帮助开发者在本地开发时轻松地把线上资源代理到本地服务。
 
 > 当前为 **v3** 版本，由 XSwitch 升级而来，已从 Manifest V2 全面迁移至 V3。
 
@@ -208,6 +208,15 @@ XSwitch 不收集、不上传规则或浏览数据。
 
 ## 📋 更新记录
 
+### v2.6.0 (2026-11-25)
+
+- ✨ **headers 支持 WebSocket 握手**：`ws://` / `wss://` 连接的 Upgrade 握手请求也会被注入自定义请求头（连接建立后的数据帧不支持）；`proxy` / `cors` 行为不变。
+- ✨ **headers 支持结构化头值**：头值除字符串外，还可写数字、布尔（自动转字符串）以及对象、数组（自动序列化为 JSON 字符串）；`null` / `undefined` 项与空对象会被跳过。
+- 📑 **规则分组一键复制**：分组菜单新增 `Copy`，完整复制规则内容与启用状态，自动避让重名并裁剪超长分组名。
+- 🎨 **弹窗改为顶部通栏布局**：标题、全局开关、`New tab`、`Docs`、`GitHub`、`More` 同排展示，窄窗口下不再与编辑器内容争位置；统一主色与圆角、hover / focus 态等视觉样式。
+- ⚡️ **首屏性能优化**：弹窗打开时合并存储读取、先渲染框架与规则列表再加载 Monaco，连续打开不再卡顿；配置未变更时不再触发多余的后台 DNR 规则刷新。
+- 🐛 修复 **JSONC 解析误伤字符串**：注释与尾逗号剔除改为逐字符扫描，字符串内的逗号、空格（如 `"Bearer token 1"`、含逗号的 URL）不再被破坏。
+
 ### v2.5.0 (2026-10-28)
 
 - ✨ 新增 **headers 规则**：`["匹配模式", { "头名": "值" }]` 格式只注入/修改请求头，**不改变请求地址**，适合调试打标、环境切换；`Host`、`Content-Length` 等浏览器保留头除外。
@@ -251,13 +260,13 @@ XSwitch 不收集、不上传规则或浏览数据。
 
 ---
 
-[link-xswitch]: https://github.com/yize/xswitch
-[link-cws]: https://chrome.google.com/webstore/detail/xswitch/idkjhjggpffolpidfkikidcokdkdaogg
+[link-xswitch]: https://github.com/laomu1024/xswitch
+[link-cws]: https://chromewebstore.google.com/detail/xswitch-v3/dgocjnalnkkghhpdfgjinkhjigkggjdg
 [link-me]: https://github.com/Microsoft/monaco-editor
 [link-travis]: https://travis-ci.org/yize/xswitch
 [link-coverage]: https://coveralls.io/github/yize/xswitch?branch=master
 [badge-travis]: https://travis-ci.org/yize/xswitch.svg?branch=master
 [badge-coverage]: https://coveralls.io/repos/github/yize/xswitch/badge.svg?branch=master
-[badge-license]: https://img.shields.io/github/license/yize/xswitch.svg
-[badge-cws]: https://img.shields.io/chrome-web-store/v/idkjhjggpffolpidfkikidcokdkdaogg.svg?label=chrome
-[badge-cws-count]: https://img.shields.io/chrome-web-store/users/idkjhjggpffolpidfkikidcokdkdaogg.svg
+[badge-license]: https://img.shields.io/github/license/laomu1024/xswitch.svg
+[badge-cws]: https://img.shields.io/chrome-web-store/v/dgocjnalnkkghhpdfgjinkhjigkggjdg.svg?label=chrome
+[badge-cws-count]: https://img.shields.io/chrome-web-store/users/dgocjnalnkkghhpdfgjinkhjigkggjdg.svg

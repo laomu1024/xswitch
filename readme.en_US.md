@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://chromewebstore.google.com/detail/xswitch-v3/dgocjnalnkkghhpdfgjinkhjigkggjdg?hl=zh-CN&utm_source=ext_sidebar">
-  <img width="440" src="https://img.alicdn.com/tfs/TB1yll4lyqAXuNjy1XdXXaYcVXa-880-560.png" alt="XSwitch">
+  <img width="440" src="https://img.alicdn.com/tfs/TB1yll4lyqAXuNjy1XdXXaYcVXa-880-560.png" alt="XSwitch-v3">
 </a>
 
 # XSwitch-v3
@@ -18,14 +18,14 @@
 
 ## 📖 Introduction
 
-XSwitch is a [Chrome extension][link-cws] for **redirecting and forwarding HTTP request URLs**. Built on the browser-native `declarativeNetRequest` API (Manifest V3), it delivers both security and performance, helping developers easily proxy online resources to local services during development.
+XSwitch-v3 is a [Chrome extension][link-cws] for **redirecting and forwarding HTTP request URLs**. Built on the browser-native `declarativeNetRequest` API (Manifest V3), it delivers both security and performance, helping developers easily proxy online resources to local services during development.
 
 > The current **v3** release is upgraded from XSwitch and fully migrated from Manifest V2 to V3.
 
 <div align="center">
 
-<a href="https://chrome.google.com/webstore/detail/idkjhjggpffolpidfkikidcokdkdaogg">
-  <img src="https://img.alicdn.com/tfs/TB1SNbynC_I8KJjy0FoXXaFnVXa-1672-1018.png" alt="XSwitch on Chrome Web Store">
+<a href="https://chromewebstore.google.com/detail/xswitch-v3/dgocjnalnkkghhpdfgjinkhjigkggjdg">
+  <img src="https://img.alicdn.com/tfs/TB1SNbynC_I8KJjy0FoXXaFnVXa-1672-1018.png" alt="XSwitch-v3 on Chrome Web Store">
 </a>
 
 </div>
@@ -208,6 +208,15 @@ XSwitch does not collect or upload rules or browsing data.
 
 ## 📋 Changelog
 
+### v2.6.0 (2026-11-25)
+
+- ✨ **`headers` now cover WebSocket handshakes**: custom request headers are injected into the `ws://` / `wss://` Upgrade handshake (data frames after the connection is established are not supported); `proxy` / `cors` behavior is unchanged.
+- ✨ **Structured header values**: besides strings, a header value may be a number or boolean (auto-converted) or an object / array (serialized to a JSON string); `null` / `undefined` entries and empty objects are skipped.
+- 📑 **Duplicate a rule group**: the group menu now offers `Copy`, which clones the config and its enabled state, avoids name collisions and trims overly long names.
+- 🎨 **Full-width top bar in the popup**: title, global switch, `New tab`, `Docs`, `GitHub` and `More` share one row and no longer overlap the editor in narrow windows; accent color, radii, hover / focus states are unified.
+- ⚡️ **Faster first paint**: storage reads are merged and the Monaco editor loads after the shell and rule list render; unchanged configs no longer trigger a redundant background DNR rule refresh.
+- 🐛 Fixed **JSONC parsing corrupting string contents**: comments and trailing commas are now removed via a character-by-character scan, so commas and spaces inside strings (e.g. `"Bearer token 1"`, URLs containing commas) stay intact.
+
 ### v2.5.0 (2026-10-28)
 
 - ✨ **`headers` rules**: `["pattern", { "Header": "value" }]` injects or overrides request headers **without changing the URL** — useful for tagging and environment switching; browser-controlled headers such as `Host` and `Content-Length` are excluded.
@@ -251,13 +260,13 @@ XSwitch does not collect or upload rules or browsing data.
 
 ---
 
-[link-xswitch]: https://github.com/yize/xswitch
-[link-cws]: https://chrome.google.com/webstore/detail/xswitch/idkjhjggpffolpidfkikidcokdkdaogg
+[link-xswitch]: https://github.com/laomu1024/xswitch
+[link-cws]: https://chromewebstore.google.com/detail/xswitch-v3/dgocjnalnkkghhpdfgjinkhjigkggjdg
 [link-me]: https://github.com/Microsoft/monaco-editor
 [link-travis]: https://travis-ci.org/yize/xswitch
 [link-coverage]: https://coveralls.io/github/yize/xswitch?branch=master
 [badge-travis]: https://travis-ci.org/yize/xswitch.svg?branch=master
 [badge-coverage]: https://coveralls.io/repos/github/yize/xswitch/badge.svg?branch=master
-[badge-license]: https://img.shields.io/github/license/yize/xswitch.svg
-[badge-cws]: https://img.shields.io/chrome-web-store/v/idkjhjggpffolpidfkikidcokdkdaogg.svg?label=chrome
-[badge-cws-count]: https://img.shields.io/chrome-web-store/users/idkjhjggpffolpidfkikidcokdkdaogg.svg
+[badge-license]: https://img.shields.io/github/license/laomu1024/xswitch.svg
+[badge-cws]: https://img.shields.io/chrome-web-store/v/dgocjnalnkkghhpdfgjinkhjigkggjdg.svg?label=chrome
+[badge-cws-count]: https://img.shields.io/chrome-web-store/users/dgocjnalnkkghhpdfgjinkhjigkggjdg.svg
