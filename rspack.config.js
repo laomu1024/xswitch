@@ -26,52 +26,21 @@ const swcTsRule = {
   ],
 };
 
-const swcTsxRule = {
-  test: /\.tsx$/,
-  type: 'javascript/auto',
-  use: [
-    {
-      loader: 'builtin:swc-loader',
-      options: {
-        jsc: {
-          parser: {
-            syntax: 'typescript',
-            tsx: true,
-            decorators: true,
-          },
-          transform: {
-            legacyDecorator: true,
-            react: {
-              runtime: 'automatic',
-              development: isDev,
-              refresh: false,
-            },
-          },
-        },
-      },
-    },
-  ],
-};
-
-const lessRule = {
-  test: /\.less$/,
-  type: 'css/auto',
-  use: ['less-loader'],
-};
-
+// 'css/auto' 抽出独立 xswitch.css：prod 由 XSwitch.html 的 <link> 加载（MV3 CSP 禁止内联样式），
+// dev 由 dev/index.html 的 <link> 加载 dev server 内存中编译出的最新产物。
 const cssRule = {
   test: /\.css$/,
   type: 'css/auto',
 };
 
 const baseModule = {
-  rules: [swcTsxRule, swcTsRule, lessRule, cssRule],
+  rules: [swcTsRule, cssRule],
 };
 
 const devConfig = {
   mode: 'development',
   entry: {
-    xswitch: path.resolve(__dirname, 'src/app.tsx'),
+    xswitch: path.resolve(__dirname, 'src/pages/xswitch/main.ts'),
     background: path.resolve(__dirname, 'src/background.ts'),
   },
   output: {
