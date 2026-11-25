@@ -725,6 +725,21 @@ test.describe('Popup 功能测试', () => {
     await closePopup(page, cdp);
   });
 
+  test('GitHub 入口打开项目主页外链', async () => {
+    const { page, cdp } = await openPopup();
+
+    const opened = context.waitForEvent('page');
+    await page.locator('.toolbar-github').click();
+    const newPage = await opened;
+    await newPage.waitForLoadState('domcontentloaded').catch(() => {});
+
+    // 曾被 chrome.runtime.getURL 拼成 chrome-extension://<id>/https://... 导致打不开
+    expect(newPage.url()).toBe('https://github.com/laomu1024/xswitch');
+    await newPage.close();
+
+    await closePopup(page, cdp);
+  });
+
   test('重命名规则组', async () => {
     const { page, cdp } = await openPopup();
     await waitForEditorReady(page);

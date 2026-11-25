@@ -431,7 +431,8 @@ function renderToolbar(container: HTMLElement) {
     type: 'button',
   }, 'GitHub');
   githubButton.addEventListener('click', () => {
-    openLink(HELP_URL, true);
+    // HELP_URL 是完整外链，不能走 isInner（会被 chrome.runtime.getURL 拼成扩展内部地址）
+    openLink(HELP_URL);
   });
   toolbar.appendChild(githubButton);
 
