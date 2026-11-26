@@ -126,6 +126,10 @@
     background: var(--accent-soft); color: var(--accent); font-weight: 600; margin-right: 6px;
   }
 
+  /* 变更记录 */
+  h3 .date { font-size: 12.5px; font-weight: 400; color: var(--text-2); margin-left: 8px; }
+  #changelog .card ul { margin: 4px 0 0; }
+
   /* 界面示意图与编号徽章 */
   .num {
     display: inline-flex; align-items: center; justify-content: center;
@@ -208,6 +212,7 @@
   <a href="#demo">在线示例 Demo</a>
   <a href="#js-api">通过 JS 操作配置</a>
   <a href="#faq">常见问题</a>
+  <a href="#changelog">变更记录</a>
 </nav>
 
 <main>
@@ -637,6 +642,77 @@ await xswitch.setState({ corsEnabled: false })</pre>
       <li><strong>禁用缓存</strong>：清的是整个浏览器的缓存，不区分是哪个扩展触发的。</li>
     </ul>
     <p>建议：做版本对比时把两个版本的匹配域名错开，不要覆盖同一批 URL；只是升级就从同一渠道覆盖安装（同一扩展 ID 会替换旧版），不要长期保留商店版 + 未打包版并存。排查「规则不生效」时，先确认 <code class="inline">chrome://extensions</code> 里是否还有另一个 XSwitch。</p>
+  </div>
+</section>
+
+<section id="changelog">
+  <h2><span class="no">12</span>变更记录</h2>
+  <p>本节记录各版本面向使用者的功能、性能与修复变更，与插件一同发布；更完整的源码级改动请查看 <a class="ext" href="https://github.com/laomu1024/xswitch" target="_blank" rel="noopener">GitHub 项目主页</a>。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.6.0<span class="date">2026-11-25</span></h3>
+    <ul>
+      <li>✨ <strong>headers 支持 WebSocket 握手</strong>：<code class="inline">ws://</code> / <code class="inline">wss://</code> 连接的 Upgrade 握手请求也会被注入自定义请求头（连接建立后的数据帧不支持）；<code class="inline">proxy</code> / <code class="inline">cors</code> 行为不变。</li>
+      <li>✨ <strong>headers 支持结构化头值</strong>：头值除字符串外，还可写数字、布尔（自动转字符串）以及对象、数组（自动序列化为 JSON 字符串）；<code class="inline">null</code> / <code class="inline">undefined</code> 项与空对象会被跳过。</li>
+      <li>📑 <strong>规则分组一键复制</strong>：分组菜单新增 <code class="inline">Copy</code>，完整复制规则内容与启用状态，自动避让重名并裁剪超长分组名。</li>
+      <li>🎨 <strong>弹窗改为顶部通栏布局</strong>：标题、全局开关、<code class="inline">New tab</code>、<code class="inline">Docs</code>、<code class="inline">GitHub</code>、<code class="inline">More</code> 同排展示，窄窗口下不再与编辑器内容争位置；统一主色与圆角、hover / focus 态等视觉样式。</li>
+      <li>⚡️ <strong>首屏性能优化</strong>：弹窗打开时合并存储读取、先渲染框架与规则列表再加载 Monaco，连续打开不再卡顿；配置未变更时不再触发多余的后台 DNR 规则刷新。</li>
+      <li>🐛 修复 <strong>JSONC 解析误伤字符串</strong>：注释与尾逗号剔除改为逐字符扫描，字符串内的逗号、空格（如 <code class="inline">"Bearer token 1"</code>、含逗号的 URL）不再被破坏。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.5.0<span class="date">2026-10-28</span></h3>
+    <ul>
+      <li>✨ 新增 <strong>headers 规则</strong>：<code class="inline">["匹配模式", { "头名": "值" }]</code> 格式只注入/修改请求头，<strong>不改变请求地址</strong>，适合调试打标、切环境；<code class="inline">Host</code>、<code class="inline">Content-Length</code> 等浏览器保留头除外。</li>
+      <li>🧩 新增 <strong>全局 JS API</strong> <code class="inline">window.xswitch</code>：在 <code class="inline">XSwitch.html</code> 页面上通过控制台或自动化工具（Playwright、浏览器 MCP 等）完成分组增删改查、勾选与全局开关读写；写入前校验 JSONC，非法配置直接报错且不落盘，详见<a class="ext" href="#js-api">通过 JS 操作配置</a>。</li>
+      <li>🚩 <strong>分组 JSON 格式错误可见</strong>：分组名旁显示红色 <code class="inline">!</code>，悬停可查看具体解析错误；该组不参与编译，其余分组不受影响。</li>
+      <li>🗂 <strong>所有分组一视同仁</strong>：可取消勾选、拖拽排序、置顶、重命名、删除；置顶分组统一排在列表最前。</li>
+      <li>🛡️ <strong>非法规则不再拖垮整批规则</strong>：单条规则被 DNR 拒绝（如正则使用了 RE2 不支持的语法）时，会自动分组重试、跳过非法项，其余规则继续生效；角标显示红色 <code class="inline">!</code> 提示有规则未生效，可在 Service Worker 控制台定位具体原因。</li>
+      <li>🐛 修复 <strong>勾选/取消规则分组后角标状态滞后</strong> 的问题，徽章数量与生效规则实时同步。</li>
+      <li>📖 新增随插件分发的离线帮助页（即本页）：覆盖界面操作、<code class="inline">proxy</code> / <code class="inline">cors</code> / <code class="inline">headers</code> 三类规则的编写方式、完整示例与可交互的在线规则 Demo，并按 Manifest V3 <code class="inline">declarativeNetRequest</code> 实际语义勘误；弹出页工具栏新增 <code class="inline">Docs</code> 按钮直接打开本页。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.4.0<span class="date">2026-09-09</span></h3>
+    <ul>
+      <li>🔍 新增 <strong>规则搜索</strong>：输入框改为「Search or add」，输入关键词即可实时筛选规则；无匹配时提示「回车新建」，并针对中文输入法组合态做了防误触处理。</li>
+      <li>📌 新增 <strong>置顶常用配置</strong>：规则三点菜单支持「Pin to top / Unpin」，置顶项显示图钉图标并排到列表前部；置顶仅调整<strong>展示顺序</strong>，不影响规则的实际执行顺序。</li>
+      <li>🐛 修复 <strong>侧边栏 hover 抖动</strong> 问题，并移除多余的搜索间距，列表交互更稳定。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.3.0<span class="date">2026-07-29</span></h3>
+    <ul>
+      <li>⚡️ <strong>性能重构</strong>：移除 React 19 + Antd 6，弹窗页面改用原生 JS 实现，构建产物体积大幅缩小，首屏加载与交互响应显著提升。</li>
+      <li>⚡️ <strong>Monaco 编辑器延迟加载</strong>：编辑器按需异步加载，不再阻塞首屏渲染。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.2.0<span class="date">2026-06-12</span></h3>
+    <ul>
+      <li>✨ 新增 <strong>配置导出</strong> 功能：可将全部规则一键导出为 JSON 文件，便于备份与团队共享。</li>
+      <li>✨ 新增 <strong>配置导入</strong> 功能：选择 JSON 文件即可导入；存在重名规则时，弹窗让用户在<strong>覆盖导入 / 重命名导入 / 取消</strong>之间选择，重命名模式会在原名称后追加时间戳后缀（如 <code class="inline">MyRule_20260612-180530</code>）。</li>
+      <li>🎨 <strong>工具栏整合</strong>：「导出配置 / 导入配置 / 帮助文档」统一收纳到右上角的「更多」菜单（<code class="inline">⋯</code> 图标），支持 hover 与点击两种触发方式，工具栏更简洁。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.1.0</h3>
+    <ul>
+      <li>🐛 修复 <strong>启用 / 禁用状态更新不及时</strong> 的问题，开关切换后图标状态与 DNR 规则联动更准确。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.0.0</h3>
+    <ul>
+      <li>✨ 新增规则项 <strong>重命名</strong> 功能（hover 三点菜单触发）。</li>
+      <li>✨ 新增规则项 <strong>拖动排序</strong> 功能，可自由调整规则执行顺序。</li>
+    </ul>
   </div>
 </section>
 
