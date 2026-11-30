@@ -19,6 +19,8 @@ import {
   DEFAULT_DUP_DATA,
   PLATFORM_MAC,
   KEY_CODE_S,
+  RULE,
+  RULE_COMPLETION,
   RULE_NAME_MAX_LENGTH,
 } from '../../constants';
 import { Enabled } from '../../enums';
@@ -669,6 +671,18 @@ function initEditor(config: string) {
   // 清除 "Loading editor..." 占位符，否则 Monaco 编辑器会被挤到可视区域外
   editorContainer.innerHTML = '';
   editor = monaco.editor.create(editorContainer, getEditorConfig(config));
+
+  // 输入 rule 快速插入一条代理规则模板
+  monaco.languages.registerCompletionItemProvider(LANGUAGE_JSON, {
+    provideCompletionItems: () => [
+      {
+        label: RULE,
+        kind: monaco.languages.CompletionItemKind.Method,
+        insertText: { value: RULE_COMPLETION },
+        documentation: 'Insert a proxy rule template',
+      },
+    ],
+  });
 
   // 内容变化 → 防抖保存
   editor.onDidChangeModelContent(() => {

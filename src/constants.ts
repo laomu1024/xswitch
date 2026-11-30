@@ -81,7 +81,7 @@ export const OPACITY_VISIBLE = '1';
 export const NULL_STRING = 'null';
 export const RULE_COMPLETION = `[
   "\${1:from}",
-  "\${1:to}",
+  "\${2:to}",
 ],`;
 
 export const DEFAULT_DATA = `{
