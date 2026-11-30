@@ -390,6 +390,10 @@ chrome.storage.onChanged.addListener((changes) => {
     if (nextConfig && typeof nextConfig === 'object') {
       conf = nextConfig;
     }
+    // 「禁用缓存」开启时，每次保存规则后清理浏览器缓存
+    if (clearCacheEnabled) {
+      clearCache();
+    }
   }
   if (changes[DISABLED]) {
     forward[DISABLED] = changes[DISABLED].newValue;
