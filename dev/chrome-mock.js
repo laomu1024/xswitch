@@ -114,13 +114,6 @@
       getURL: function (path) {
         return '/' + path;
       },
-      getBackgroundPage: function () {
-        return {
-          _forward: {
-            urls: [],
-          },
-        };
-      },
     },
   };
 })();

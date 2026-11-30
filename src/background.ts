@@ -1,10 +1,6 @@
 import {
-  ALL_URLS,
-  BLOCKING,
   EMPTY_STRING,
   MILLISECONDS_PER_WEEK,
-  REQUEST_HEADERS,
-  RESPONSE_HEADERS,
   JSON_CONFIG,
   DISABLED,
   CLEAR_CACHE_ENABLED,
@@ -17,12 +13,7 @@ import {
   GREY_ICON_PATH,
   BLUE_ICON_PATH,
 } from './constants';
-import {
-  BadgeText,
-  Enabled,
-  IconBackgroundColor,
-} from './enums';
-import forward from './forward';
+import { Enabled } from './enums';
 import { ChromeStorageManager } from './chrome-storage';
 import {
   convertCaptureGroupSyntax,
@@ -50,6 +41,13 @@ let conf: StorageJSON = {
     [HEADER_STORAGE_KEY]: [],
   },
 };
+// 扩展启用状态（Enabled.YES = 启用）与当前勾选分组合并后的生效配置
+let disabledState: Enabled = Enabled.YES;
+let activeConfig: any = {
+  [PROXY_STORAGE_KEY]: [],
+  [CORS_STORAGE]: [],
+  [HEADER_STORAGE_KEY]: [],
+};
 
 interface SingleConfig {
   [PROXY_STORAGE_KEY]: Array<[]>;
@@ -69,13 +67,13 @@ syncUpdateIcon();
 restoreExtensionState();
 
 /**
- * 同步更新图标和徽章（仅依赖当前内存中的 forward 对象状态）
+ * 同步更新图标和徽章（仅依赖当前内存中的启用状态与生效配置）
  */
 function syncUpdateIcon() {
   // setChecked(true) 存入 DISABLED = Enabled.YES，表示扩展启用
   // setChecked(false) 存入 DISABLED = Enabled.NO，表示扩展禁用
   // 因此：DISABLED !== Enabled.NO 即为启用状态
-  const enabled = forward[DISABLED] !== Enabled.NO;
+  const enabled = disabledState !== Enabled.NO;
   const action = (chrome as any).action || (chrome as any).browserAction;
   if (!action) {
     return;
@@ -90,8 +88,8 @@ function syncUpdateIcon() {
     action.setBadgeText({ text: '!' });
     action.setBadgeBackgroundColor({ color: '#f5222d' });
   } else {
-    const proxyLength = forward[JSON_CONFIG]?.[PROXY_STORAGE_KEY]?.length || 0;
-    const headerLength = forward[JSON_CONFIG]?.[HEADER_STORAGE_KEY]?.length || 0;
+    const proxyLength = activeConfig?.[PROXY_STORAGE_KEY]?.length || 0;
+    const headerLength = activeConfig?.[HEADER_STORAGE_KEY]?.length || 0;
     action.setBadgeText({ text: String(proxyLength + headerLength) });
     action.setBadgeBackgroundColor({ color: '#1890ff' });
   }
@@ -119,17 +117,11 @@ function restoreExtensionState() {
     jsonActiveKeys = result[ACTIVE_KEYS];
     if (result && result[JSON_CONFIG]) {
       conf = result[JSON_CONFIG];
-      forward[JSON_CONFIG] = getActiveConfig(conf);
-    } else {
-      forward[JSON_CONFIG] = {
-        [PROXY_STORAGE_KEY]: [],
-        [CORS_STORAGE]: [],
-        [HEADER_STORAGE_KEY]: [],
-      };
     }
+    activeConfig = getActiveConfig(conf);
 
     // 恢复启用/禁用状态
-    forward[DISABLED] = result[DISABLED];
+    disabledState = result[DISABLED];
     clearCacheEnabled = result[CLEAR_CACHE_ENABLED] === Enabled.YES;
     corsEnabled = result[CORS_ENABLED_STORAGE_KEY] === Enabled.YES;
 
@@ -396,7 +388,7 @@ chrome.storage.onChanged.addListener((changes) => {
     }
   }
   if (changes[DISABLED]) {
-    forward[DISABLED] = changes[DISABLED].newValue;
+    disabledState = changes[DISABLED].newValue;
   }
   if (changes[CLEAR_CACHE_ENABLED]) {
     clearCacheEnabled = changes[CLEAR_CACHE_ENABLED].newValue === Enabled.YES;
@@ -408,7 +400,7 @@ chrome.storage.onChanged.addListener((changes) => {
   // 勾选/取消分组只会改 ACTIVE_KEYS，若等异步读取后再重算，
   // 徽章会停留在上一次的状态。
   if (changes[JSON_CONFIG] || changes[ACTIVE_KEYS]) {
-    forward[JSON_CONFIG] = getActiveConfig(conf);
+    activeConfig = getActiveConfig(conf);
   }
   syncUpdateIcon();
   refreshRulesFromStorage();
@@ -435,11 +427,6 @@ function setBadgeAndBackgroundColor(
 function setIcon(): void {
   // setIcon 保留为向后兼容的封装，内部委托给 syncUpdateIcon
   syncUpdateIcon();
-}
-
-function headersReceivedListener(
-  details: chrome.webRequest.WebResponseHeadersDetails): chrome.webRequest.BlockingResponse {
-  return forward.onHeadersReceivedCallback(details, corsEnabled);
 }
 
 function clearCache(): void {

@@ -1,27 +1,3 @@
-export const REG = {
-  CHROME_EXTENSION: /^chrome-extension:\/\//i,
-  // support [ ] ( ) \ * ^ $
-  FORWARD: /\\|\[|]|\(|\)|\*|\$|\^/i,
-  X_HEADER: /^x-/,
-};
-
-export const ALL_URLS = '<all_urls>';
-export const BLOCKING = 'blocking';
-export const REQUEST_HEADERS = 'requestHeaders';
-export const RESPONSE_HEADERS = 'responseHeaders';
-export const DEFAULT_CREDENTIALS_RESPONSE_HEADERS =
-  'Content-Type, access-control-allow-headers, Authorization, X-Requested-With, X-Referer';
-export const CORS = {
-  METHODS: 'access-control-allow-methods',
-  CREDENTIALS: 'access-control-allow-credentials',
-  ORIGIN: 'access-control-allow-origin',
-  HEADERS: 'access-control-allow-headers',
-};
-export const ACCESS_CONTROL_REQUEST_HEADERS = 'access-control-request-headers';
-export const DEFAULT_CORS_ORIGIN = '*';
-export const DEFAULT_CORS_METHODS = '*';
-export const DEFAULT_CORS_CREDENTIALS = 'true';
-export const ORIGIN = 'origin';
 /**
  * Disabled storage key
  */
@@ -47,38 +23,19 @@ export const MILLISECONDS_PER_WEEK = 1000 * 60 * 60 * 24 * 7;
 export const RULE = 'rule';
 export const RULE_NAME_MAX_LENGTH = 50;
 export const LANGUAGE_JSON = 'json';
-export const CHANGE = 'change';
-export const DOM_CONTENT_LOADED = 'DOMContentLoaded';
-export const SWITCH_DOM_ID = 'J_Switch';
-export const SWITCH_INNER_DOM_ID = 'J_SwitchInner';
-export const SWITCH_AREA_DOM_ID = 'J_SwitchArea';
-export const NEW_TAB_DOM_ID = 'J_OpenInNewTab';
-export const OPEN_README_DOM_ID = 'J_OpenReadme';
-export const CONTAINER_DOM_ID = 'J_Container';
-export const STATUS_DOM_ID = 'J_Status';
-export const CLEAR_CACHE_ENABLED_DOM_ID = 'J_ClearCacheEnabled';
-export const CORS_ENABLED_DOM_ID = 'J_CorsEnabled';
-export const SWITCH_CHECKED_CLASSNAME = 'ant-switch-checked';
 export const POPUP_HTML_PATH = 'XSwitch.html';
-export const PREFIX = process.env.NODE_ENV === 'production' ? './' : '/';
 export const MONACO_VS_PATH = process.env.NODE_ENV === 'production'
   ? './lib/monaco-editor/min/vs'
   : '/lib/monaco-editor/min/vs';
-export const MONACO_CONTRIBUTION_PATH = 'vs/language/json/monaco.contribution';
 export const HELP_URL = 'https://github.com/laomu1024/xswitch';
 export const HELP_DOC_PATH = 'docs/help.html';
 export const DEFAULT_FONT_FAMILY = 'Menlo, Monaco, "Courier New", monospace';
 export const PLATFORM_MAC = 'Mac';
-export const OPTIONS_SAVED = 'Options saved.';
 export const EMPTY_STRING = '';
-export const KEY_DOWN = 'keydown';
-export const CLICK = 'click';
 export const ANYTHING = 'anyString';
 export const FORMAT_DOCUMENT_CMD = 'editor.action.formatDocument';
 export const KEY_CODE_S = 83;
 export const SHOW_FOLDING_CONTROLS = 'always';
-export const OPACITY_VISIBLE = '1';
-export const NULL_STRING = 'null';
 export const RULE_COMPLETION = `[
   "\${1:from}",
   "\${2:to}",
@@ -136,4 +93,3 @@ export const SYNC_STORAGE_DATA_HAS_BEEN_MIGARATED_TO_LOCAL = 'sync_storage_data_
 
 export const BLUE_ICON_PATH = 'images/blue_128.png';
 export const GREY_ICON_PATH = 'images/grey_128.png';
-export const DARK_MODE_MEDIA = '(prefers-color-scheme: dark)';
