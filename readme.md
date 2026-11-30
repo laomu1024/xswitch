@@ -51,7 +51,6 @@ XSwitch-v3 是一款用于**重定向和转发 HTTP 请求 URL** 的 [Chrome 浏
 **⌨️ 编辑体验**
 
 - 基于 **Monaco Editor**（VSCode 同款），支持 [JSONC](https://komkom.github.io/) 注释
-- 快捷键支持，如 `⌘K` `⌘F` 组合键格式化 JSON
 - 规则**自动补全**
 
 ## 🚀 用法
@@ -183,7 +182,6 @@ src/
 ├── pages/xswitch/    # 弹出页（main.ts 生产版，xswitch.tsx 开发版）
 ├── app.tsx           # 开发入口
 ├── background.ts     # Service Worker（DNR 规则、CORS）
-├── forward.ts        # 请求转发逻辑
 ├── dnr-utils.ts      # DNR 规则生成
 ├── chrome-storage.ts # Storage 封装
 └── constants.ts      # 常量与默认配置

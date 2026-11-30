@@ -51,7 +51,6 @@ XSwitch-v3 is a [Chrome extension][link-cws] for **redirecting and forwarding HT
 **⌨️ Editing Experience**
 
 - Powered by **Monaco Editor** (same as VSCode), with [JSONC](https://komkom.github.io/) comment support
-- Keyboard shortcuts, e.g. `⌘K` `⌘F` to format JSON
 - Rule **auto-completion**
 
 ## 🚀 Usage
@@ -183,7 +182,6 @@ src/
 ├── pages/xswitch/    # Popup (main.ts production build, xswitch.tsx dev build)
 ├── app.tsx           # Dev entry
 ├── background.ts     # Service Worker (DNR rules, CORS)
-├── forward.ts        # Request forwarding logic
 ├── dnr-utils.ts      # DNR rule generation
 ├── chrome-storage.ts # Storage wrapper
 └── constants.ts      # Constants and default config
