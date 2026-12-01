@@ -342,7 +342,7 @@
       <tr><td><span class="num">2</span></td><td>禁用缓存开关</td><td>「更多」菜单 → <code class="inline">Enable Clear Cache</code>。开启后每次保存规则自动清缓存，确保加载最新资源。</td></tr>
       <tr><td><span class="num">3</span></td><td>CORS 开关</td><td>「更多」菜单 → <code class="inline">Enable CORS</code>。单独启停 <code class="inline">cors</code> 跨域改写，不影响转发规则。</td></tr>
       <tr><td><span class="num">4</span></td><td>左侧规则列表</td><td>展示所有规则分组。点击条目切换编辑对象，勾选框决定该分组是否参与生效；支持搜索过滤、Pin 置顶、hover 三点菜单重命名/复制/删除、拖拽排序。分组名后出现红色 <code class="inline">!</code> 表示该组 JSON 格式有误，悬停可看具体原因，这组规则不会生效。</td></tr>
-      <tr><td><span class="num">5</span></td><td>Monaco 编辑器</td><td>编辑当前条目的 JSONC 规则，<code class="inline">//</code> 注释会被保留；输入 <code class="inline">rule</code> 可快速补全一条代理规则模板。</td></tr>
+      <tr><td><span class="num">5</span></td><td>Monaco 编辑器</td><td>编辑当前条目的 JSONC 规则，<code class="inline">//</code> 注释会被保留；输入 <code class="inline">rule</code> 可选择「完整示例 / proxy 转发 / cors 跨域 / headers 请求头」模板。</td></tr>
       <tr><td><span class="num">6</span></td><td>自动保存</td><td>编辑内容即时保存并编译为 DNR 动态规则生效，无需重启浏览器；<code class="inline">⌘/Ctrl + S</code> 仅用于拦截浏览器默认的保存弹窗。</td></tr>
       <tr><td><span class="num">7</span></td><td>图标角标</td><td>蓝色数字 = 当前生效的 proxy + headers 规则条数；红色 <code class="inline">!</code> = 有规则被浏览器拒绝（如正则不合法），其余规则仍然生效，具体原因可在 Service Worker 控制台查看。</td></tr>
       <tr><td><span class="num">8</span></td><td>Docs 帮助入口</td><td>顶部通栏独立 <code class="inline">Docs</code> 按钮，点击在新标签页打开本帮助页（随插件内置、离线可用）。</td></tr>
@@ -648,6 +648,14 @@ await xswitch.setState({ corsEnabled: false })</pre>
 <section id="changelog">
   <h2><span class="no">12</span>变更记录</h2>
   <p>本节记录各版本面向使用者的功能、性能与修复变更，与插件一同发布；更完整的源码级改动请查看 <a class="ext" href="https://github.com/laomu1024/xswitch" target="_blank" rel="noopener">GitHub 项目主页</a>。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">v2.7.0<span class="date">2026-11-30</span></h3>
+    <ul>
+      <li>✨ <strong>恢复输入 rule 插入配置模板</strong>：编辑器里输入 <code class="inline">rule</code> 可选择完整示例或 <code class="inline">proxy</code> / <code class="inline">cors</code> / <code class="inline">headers</code> 模板（v2.3.0 原生弹窗重构时丢失）。</li>
+      <li>🐛 修复「<strong>禁用缓存</strong>」开关失效：开启后保存规则时自动清理浏览器缓存，确保加载最新资源。</li>
+    </ul>
+  </div>
 
   <div class="card">
     <h3 style="margin-top:0">v2.6.0<span class="date">2026-11-25</span></h3>

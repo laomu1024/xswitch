@@ -51,7 +51,7 @@ XSwitch-v3 is a [Chrome extension][link-cws] for **redirecting and forwarding HT
 **⌨️ Editing Experience**
 
 - Powered by **Monaco Editor** (same as VSCode), with [JSONC](https://komkom.github.io/) comment support
-- Rule **auto-completion**
+- **Rule templates**: type `rule` to insert a complete example or `proxy` / `cors` / `headers` snippets
 
 ## 🚀 Usage
 
@@ -205,6 +205,11 @@ XSwitch does not collect or upload rules or browsing data.
 - **Duplicate names when importing?** The dialog lets you overwrite, rename (with a timestamp suffix), or cancel.
 
 ## 📋 Changelog
+
+### v2.7.0 (2026-11-30)
+
+- ✨ **Restored the `rule` templates** in the Monaco editor: typing `rule` offers a complete example plus `proxy` / `cors` / `headers` snippets (lost in the v2.3.0 native popup rewrite).
+- 🐛 Fixed the **Disable cache** switch doing nothing: with it enabled, saving rules now clears the browser cache so the latest resources load.
 
 ### v2.6.0 (2026-11-25)
 
