@@ -20,7 +20,6 @@ export const CORS_ENABLED_STORAGE_KEY = 'corsEnabled';
 export const PROXY_STORAGE_KEY = 'proxy';
 export const HEADER_STORAGE_KEY = 'headers';
 export const MILLISECONDS_PER_WEEK = 1000 * 60 * 60 * 24 * 7;
-export const RULE = 'rule';
 export const RULE_NAME_MAX_LENGTH = 50;
 export const LANGUAGE_JSON = 'json';
 export const POPUP_HTML_PATH = 'XSwitch.html';
@@ -36,15 +35,44 @@ export const ANYTHING = 'anyString';
 export const FORMAT_DOCUMENT_CMD = 'editor.action.formatDocument';
 export const KEY_CODE_S = 83;
 export const SHOW_FOLDING_CONTROLS = 'always';
-export const RULE_COMPLETION = `[
-  "\${1:from}",
-  "\${2:to}",
-],`;
+export const RULE_COMPLETIONS = [
+  {
+    label: 'rule: 完整示例',
+    insertText: `{
+  // 转发规则：命中一个 URL 并改写为另一个
+  "proxy": [
+    ["(.*)/daily-test/(.*).js", "http://127.0.0.1:3000/daily-test/$2.js"],
+  ],
+  // 需要开启 CORS 的链接
+  "cors": ["cors.example.com"],
+  // 只注入请求头，不改变请求地址
+  "headers": [
+    ["https://api.example.com(/.*)?", { "X-Env": "local" }],
+  ]
+}`,
+    documentation: '完整 JSONC 配置示例：proxy / cors / headers',
+  },
+  {
+    label: 'rule: proxy 转发',
+    insertText: `["(.*)/daily-test/(.*).js", "http://127.0.0.1:3000/daily-test/$2.js"],`,
+    documentation: 'proxy：用 $1 / $2 引用捕获组，把请求改写到本地',
+  },
+  {
+    label: 'rule: cors 跨域',
+    insertText: `"cors": ["cors.example.com"],`,
+    documentation: 'cors：为匹配的 URL 注入 CORS 响应头',
+  },
+  {
+    label: 'rule: headers 请求头',
+    insertText: `"headers": [["https://api.example.com(/.*)?", { "X-Env": "local" }]],`,
+    documentation: 'headers：只注入请求头，不改变请求地址',
+  },
+];
 
 export const DEFAULT_DATA = `{
   // Use IntelliSense to learn about possible links.
-  // Type \`rule\` to quick insert rule.
-  // 输入 rule 来快速插入规则
+  // Type \`rule\` to insert templates.
+  // 输入 rule 选择配置模板
   "proxy": [
     [
       "https://unpkg.com/react@16.4.1/umd/react.production.min.js",

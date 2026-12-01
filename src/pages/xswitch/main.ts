@@ -19,8 +19,7 @@ import {
   DEFAULT_DUP_DATA,
   PLATFORM_MAC,
   KEY_CODE_S,
-  RULE,
-  RULE_COMPLETION,
+  RULE_COMPLETIONS,
   RULE_NAME_MAX_LENGTH,
 } from '../../constants';
 import { Enabled } from '../../enums';
@@ -672,16 +671,15 @@ function initEditor(config: string) {
   editorContainer.innerHTML = '';
   editor = monaco.editor.create(editorContainer, getEditorConfig(config));
 
-  // 输入 rule 快速插入一条代理规则模板
+  // 输入 rule 选择模板：完整示例 / proxy / cors / headers
   monaco.languages.registerCompletionItemProvider(LANGUAGE_JSON, {
-    provideCompletionItems: () => [
-      {
-        label: RULE,
-        kind: monaco.languages.CompletionItemKind.Method,
-        insertText: { value: RULE_COMPLETION },
-        documentation: 'Insert a proxy rule template',
-      },
-    ],
+    provideCompletionItems: () => RULE_COMPLETIONS.map((item, index) => ({
+      label: item.label,
+      kind: monaco.languages.CompletionItemKind.Snippet,
+      insertText: item.insertText,
+      documentation: item.documentation,
+      sortText: `0${index}`,
+    })),
   });
 
   // 内容变化 → 防抖保存
